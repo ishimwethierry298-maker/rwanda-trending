@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Rwanda Trending | Young-G</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #080b14;
+    color: white;
+    font-family: Arial, sans-serif;
+}
+
+header {
+    background: #111827;
+    padding: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #263247;
+}
+
+.logo {
+    font-size: 21px;
+    font-weight: bold;
+    color: #f5c542;
+}
+
+.logo span {
+    color: white;
+}
+
+.owner {
+    color: #f5c542;
+    font-weight: bold;
+}
+
+.ticker {
+    overflow: hidden;
+    background: #f5c542;
+    color: #080b14;
+    padding: 13px 0;
+    white-space: nowrap;
+    font-weight: bold;
+}
+
+.ticker-content {
+    display: inline-block;
+    animation: scroll 25s linear infinite;
+}
+
+@keyframes scroll {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+}
+
+.hero {
+    text-align: center;
+    padding: 70px 15px;
+    background: linear-gradient(135deg,#111827,#182c48,#080b14);
+}
+
+.hero h1 {
+    font-size: 38px;
+    margin-bottom: 15px;
+}
+
+.hero h1 span {
+    color: #f5c542;
+}
+
+.hero p {
+    color: #b8c2d1;
+    line-height: 1.7;
+}
+
+.badge {
+    display: inline-block;
+    margin-top: 22px;
+    padding: 12px 22px;
+    background: #f5c542;
+    color: black;
+    border-radius: 25px;
+    font-weight: bold;
+}
+
+.container {
+    padding: 30px 15px;
+    max-width: 1100px;
+    margin: auto;
+}
+
+.section-title {
+    font-size: 24px;
+    margin-bottom: 20px;
+}
+
+.categories {
+    display: flex;
+    gap: 10px;
+    overflow-x: auto;
+    padding-bottom: 25px;
+}
+
+.categories button {
+    background: #192337;
+    border: 1px solid #34445e;
+    color: white;
+    padding: 13px 18px;
+    border-radius: 25px;
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+.categories button.active {
+    background: #f5c542;
+    color: black;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+    gap: 15px;
+}
+
+.card {
+    background: #141d2e;
+    border: 1px solid #263750;
+    border-radius: 12px;
+    padding: 22px;
+    transition: .3s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    border-color: #f5c542;
+}
+
+.rank {
+    font-size: 32px;
+    color: #f5c542;
+    font-weight: bold;
+}
+
+.card h3 {
+    margin: 12px 0;
+}
+
+.card p {
+    color: #aab6c8;
+    font-size: 14px;
+}
+
+.trend {
+    color: #35d39a;
+    margin-top: 15px;
+    font-size: 13px;
+}
+
+.news {
+    background: #141d2e;
+    padding: 25px;
+    border-radius: 12px;
+    margin-top: 35px;
+}
+
+footer {
+    text-align: center;
+    padding: 35px 15px;
+    color: #8492a6;
+    border-top: 1px solid #263247;
+    margin-top: 40px;
+    line-height: 2;
+}
+
+footer strong {
+    color: #f5c542;
+}
+
+@media(max-width:500px) {
+    .hero h1 { font-size: 30px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">RWANDA <span>TRENDING</span></div>
+    <div class="owner">BY YOUNG-G 🇷🇼</div>
+</header>
+
+<div class="ticker">
+<div class="ticker-content">
+🔥 RWANDA TRENDING • 🎵 TOP ARTISTS • ⚽ FOOTBALL STARS • ⭐ CELEBRITIES • 📱 INFLUENCERS • 😂 COMEDIANS • 🇷🇼 RWANDA NEWS •
+🔥 RWANDA TRENDING • 🎵 TOP ARTISTS • ⚽ FOOTBALL STARS • ⭐ CELEBRITIES • 📱 INFLUENCERS • 😂 COMEDIANS • 🇷🇼 RWANDA NEWS •
+</div>
+</div>
+
+<section class="hero">
+    <h1>WHAT'S <span>TRENDING</span><br>IN RWANDA?</h1>
+
+    <p>
+    Discover the stars, talents and stories<br>
+    making headlines in Rwanda.
+    </p>
+
+    <div class="badge">🔥 RWANDA TOP 10</div>
+</section>
+
+<main class="container">
+
+<h2 class="section-title">Explore Categories</h2>
+
+<div class="categories">
+
+<button class="active" onclick="showCategory('artists',this)">🎵 Artists</button>
+
+<button onclick="showCategory('football',this)">⚽ Football</button>
+
+<button onclick="showCategory('influencers',this)">📱 Influencers</button>
+
+<button onclick="showCategory('comedians',this)">😂 Comedians</button>
+
+<button onclick="showCategory('celebrities',this)">⭐ Celebrities</button>
+
+</div>
+
+<h2 class="section-title" id="heading">🎵 Top 10 Artists</h2>
+
+<div class="grid" id="ranking"></div>
+
+<div class="news">
+<h2>🔥 Trending in Rwanda</h2>
+<p style="color:#aab6c8;margin-top:12px">
+Latest entertainment, sports and celebrity updates.
+</p>
+</div>
+
+</main>
+
+<footer>
+<p>Discover Rwanda. Discover What's Trending.</p>
+<p>Website founded by <strong>YOUNG-G</strong></p>
+<p>© 2027 RWANDA TRENDING. All Rights Reserved.</p>
+</footer>
+
+<script>
+
+const categories = {
+artists: {
+title: "🎵 Top 10 Artists",
+description: "Rwandan Music Artists"
+},
+football: {
+title: "⚽ Top 10 Football Players",
+description: "Rwanda Football"
+},
+influencers: {
+title: "📱 Top 10 Influencers",
+description: "Social Media Stars"
+},
+comedians: {
+title: "😂 Top 10 Comedians",
+description: "Rwanda Comedy"
+},
+celebrities: {
+title: "⭐ Top 10 Celebrities",
+description: "Rwanda Celebrities"
+}
+};
+
+function showCategory(category
