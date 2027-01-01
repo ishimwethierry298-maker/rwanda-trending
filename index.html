@@ -3,8 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>Rwanda Trending | Young-G</title>
+<title>RWANDA TRENDING | YOUNG-G</title>
 
 <style>
 * {
@@ -21,10 +20,12 @@ body {
 
 header {
     background: #111827;
-    padding: 20px;
+    padding: 22px 15px;
     display: flex;
     justify-content: space-between;
     align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
     border-bottom: 1px solid #263247;
 }
 
@@ -157,6 +158,7 @@ header {
 .card p {
     color: #aab6c8;
     font-size: 14px;
+    line-height: 1.5;
 }
 
 .trend {
@@ -199,18 +201,18 @@ footer strong {
 </header>
 
 <div class="ticker">
-<div class="ticker-content">
-🔥 RWANDA TRENDING • 🎵 TOP ARTISTS • ⚽ FOOTBALL STARS • ⭐ CELEBRITIES • 📱 INFLUENCERS • 😂 COMEDIANS • 🇷🇼 RWANDA NEWS •
-🔥 RWANDA TRENDING • 🎵 TOP ARTISTS • ⚽ FOOTBALL STARS • ⭐ CELEBRITIES • 📱 INFLUENCERS • 😂 COMEDIANS • 🇷🇼 RWANDA NEWS •
-</div>
+    <div class="ticker-content">
+        🔥 RWANDA TRENDING • 🎵 TOP ARTISTS • ⚽ FOOTBALL STARS • ⭐ CELEBRITIES • 📱 INFLUENCERS • 😂 COMEDIANS • 🇷🇼 RWANDA NEWS •
+        🔥 RWANDA TRENDING • 🎵 TOP ARTISTS • ⚽ FOOTBALL STARS • ⭐ CELEBRITIES • 📱 INFLUENCERS • 😂 COMEDIANS • 🇷🇼 RWANDA NEWS •
+    </div>
 </div>
 
 <section class="hero">
     <h1>WHAT'S <span>TRENDING</span><br>IN RWANDA?</h1>
 
     <p>
-    Discover the stars, talents and stories<br>
-    making headlines in Rwanda.
+        Discover the stars, talents and stories<br>
+        making headlines in Rwanda.
     </p>
 
     <div class="badge">🔥 RWANDA TOP 10</div>
@@ -218,64 +220,98 @@ footer strong {
 
 <main class="container">
 
-<h2 class="section-title">Explore Categories</h2>
+    <h2 class="section-title">Explore Categories</h2>
 
-<div class="categories">
+    <div class="categories">
+        <button class="active" onclick="showCategory('artists',this)">🎵 Artists</button>
+        <button onclick="showCategory('football',this)">⚽ Football</button>
+        <button onclick="showCategory('influencers',this)">📱 Influencers</button>
+        <button onclick="showCategory('comedians',this)">😂 Comedians</button>
+        <button onclick="showCategory('celebrities',this)">⭐ Celebrities</button>
+    </div>
 
-<button class="active" onclick="showCategory('artists',this)">🎵 Artists</button>
+    <h2 class="section-title" id="heading">🎵 Top 10 Artists</h2>
 
-<button onclick="showCategory('football',this)">⚽ Football</button>
+    <div class="grid" id="ranking"></div>
 
-<button onclick="showCategory('influencers',this)">📱 Influencers</button>
-
-<button onclick="showCategory('comedians',this)">😂 Comedians</button>
-
-<button onclick="showCategory('celebrities',this)">⭐ Celebrities</button>
-
-</div>
-
-<h2 class="section-title" id="heading">🎵 Top 10 Artists</h2>
-
-<div class="grid" id="ranking"></div>
-
-<div class="news">
-<h2>🔥 Trending in Rwanda</h2>
-<p style="color:#aab6c8;margin-top:12px">
-Latest entertainment, sports and celebrity updates.
-</p>
-</div>
+    <div class="news">
+        <h2>🔥 Trending in Rwanda</h2>
+        <p style="color:#aab6c8;margin-top:12px">
+            Rwanda's latest entertainment, sports and celebrity updates will appear here.
+        </p>
+    </div>
 
 </main>
 
 <footer>
-<p>Discover Rwanda. Discover What's Trending.</p>
-<p>Website founded by <strong>YOUNG-G</strong></p>
-<p>© 2027 RWANDA TRENDING. All Rights Reserved.</p>
+    <p>Discover Rwanda. Discover What's Trending.</p>
+    <p>Website founded by <strong>YOUNG-G</strong></p>
+    <p>© 2027 RWANDA TRENDING. All Rights Reserved.</p>
 </footer>
 
 <script>
 
 const categories = {
-artists: {
-title: "🎵 Top 10 Artists",
-description: "Rwandan Music Artists"
-},
-football: {
-title: "⚽ Top 10 Football Players",
-description: "Rwanda Football"
-},
-influencers: {
-title: "📱 Top 10 Influencers",
-description: "Social Media Stars"
-},
-comedians: {
-title: "😂 Top 10 Comedians",
-description: "Rwanda Comedy"
-},
-celebrities: {
-title: "⭐ Top 10 Celebrities",
-description: "Rwanda Celebrities"
-}
+    artists: {
+        title: "🎵 Top 10 Artists",
+        description: "Rwandan Music Artists"
+    },
+
+    football: {
+        title: "⚽ Top 10 Football Players",
+        description: "Rwanda Football Stars"
+    },
+
+    influencers: {
+        title: "📱 Top 10 Influencers",
+        description: "Rwanda Social Media Stars"
+    },
+
+    comedians: {
+        title: "😂 Top 10 Comedians",
+        description: "Rwanda Comedy Stars"
+    },
+
+    celebrities: {
+        title: "⭐ Top 10 Celebrities",
+        description: "Rwanda Celebrities"
+    }
 };
 
-function showCategory(category
+function showCategory(category, button) {
+
+    const selected = categories[category];
+
+    document.getElementById("heading").textContent = selected.title;
+
+    let content = "";
+
+    for (let i = 1; i <= 10; i++) {
+
+        content += `
+            <div class="card">
+                <div class="rank">#${i}</div>
+                <h3>Coming Soon</h3>
+                <p>${selected.description}</p>
+                <div class="trend">Ranking data is being prepared</div>
+            </div>
+        `;
+    }
+
+    document.getElementById("ranking").innerHTML = content;
+
+    document.querySelectorAll(".categories button").forEach(btn => {
+        btn.classList.remove("active");
+    });
+
+    if (button) {
+        button.classList.add("active");
+    }
+}
+
+showCategory("artists", document.querySelector(".categories button"));
+
+</script>
+
+</body>
+</html>
